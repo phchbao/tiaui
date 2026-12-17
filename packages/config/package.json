@@ -1,6 +1,6 @@
 {
   "name": "@tiaui/config",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "tiaui.config.json schema, validation, migration and resolution.",
   "license": "MIT",
   "type": "module",
