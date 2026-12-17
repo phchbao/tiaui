@@ -3,6 +3,12 @@
   "version": "0.1.1",
   "description": "Tia* React components on Ant Design 6, with config-driven theming and pluggable i18n.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phchbao/tiaui.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://phchbao.github.io/tiaui/",
   "type": "module",
   "sideEffects": [
     "**/*.css"
