@@ -1,0 +1,29 @@
+.tia-shell {
+  min-height: 100%;
+}
+
+.tia-shell__brand {
+  padding: var(--tia-padding);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tia-shell__header {
+  display: flex;
+  align-items: center;
+  gap: var(--tia-padding-sm);
+  padding-inline: var(--tia-padding);
+  background: var(--tia-color-bg-container);
+  border-bottom: 1px solid var(--tia-color-border);
+}
+
+.tia-shell__extra {
+  margin-inline-start: auto;
+}
+
+.tia-shell__content {
+  padding: var(--tia-padding);
+  background: var(--tia-color-bg-layout);
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@tiaui/viewer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@tiaui/config": "0.1.0",
+    "@tiaui/screens": "0.0.0",
+    "@tiaui/ui": "0.1.0",
+    "antd": "^6.0.0",
+    "i18next": "^27.2.13",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "^18.0.3"
+  },
+  "devDependencies": {
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tiaui-smoke-next",
+  "private": true,
+  "scripts": {
+    "smoke": "next build && node check.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@tiaui/ui": "file:../../../.pack/tiaui-ui.tgz",
+    "antd": "^6.7.4",
+    "dayjs": "^1.11.23",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

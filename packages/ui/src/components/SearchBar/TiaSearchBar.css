@@ -1,0 +1,28 @@
+.tia-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--tia-padding-sm);
+  padding: var(--tia-padding);
+  background: var(--tia-color-bg-container);
+  border: 1px solid var(--tia-color-border);
+  border-radius: var(--tia-border-radius);
+}
+
+.tia-search-bar__fields {
+  display: grid;
+  flex: 1 1 480px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--tia-padding-sm);
+}
+
+/* Each field fills its grid cell, so fixed widths can never make fields overlap. */
+.tia-search-bar__fields > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.tia-search-bar__actions {
+  display: flex;
+  gap: var(--tia-padding-sm);
+}

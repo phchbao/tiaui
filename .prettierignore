@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+openspec
+yarn.lock
+.next
+.pack
+apps/playground/public/viewer

@@ -1,0 +1,4 @@
+/* Fills its container (form column, search bar cell); a consumer `style` width still wins. */
+.tia-number {
+  width: 100%;
+}

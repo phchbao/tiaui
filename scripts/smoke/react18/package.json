@@ -1,0 +1,16 @@
+{
+  "name": "tiaui-smoke-react18",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node render.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@tiaui/ui": "file:../../../.pack/tiaui-ui.tgz",
+    "antd": "^6.7.4",
+    "dayjs": "^1.11.23",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

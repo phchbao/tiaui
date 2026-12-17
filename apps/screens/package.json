@@ -1,0 +1,16 @@
+{
+  "name": "@tiaui/screens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@tiaui/config": "0.1.0",
+    "@tiaui/ui": "0.1.0",
+    "antd": "^6.0.0",
+    "dayjs": "^1.11.0",
+    "react": "^19.0.0",
+    "react-i18next": "^18.0.0"
+  }
+}
