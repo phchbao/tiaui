@@ -56,11 +56,18 @@ yarn add @tiaui/config   # only if you load tiaui.config.json
    or major) and describe the change. Commit the generated file in `.changeset/`.
 2. After merge, the Release workflow opens a "Version packages" pull request that bumps the versions
    and writes the changelogs.
-3. Merging that pull request publishes to npm, with provenance.
+3. Merging that pull request publishes to npm through trusted publishing (OIDC), with provenance.
+   No npm token is stored anywhere.
 
-One-time setup by the repository owner: an npm account with two-factor authentication, an npm
-organization named `tiaui`, and an npm automation token saved as the `NPM_TOKEN` repository secret.
-Until the secret exists, the Release workflow does nothing.
+One-time setup by the repository owner:
+
+1. An npm account with two-factor authentication, and an npm organization named `tiaui`.
+2. Publish the first version by hand, because npm only lets you set up trusted publishing for a
+   package that exists: `npm login`, then `yarn release` (enter the 2FA code when asked).
+3. On npmjs.com, for both `@tiaui/ui` and `@tiaui/config`: Settings → Trusted publishing → GitHub
+   Actions, with this repository and the workflow file `release.yml`.
+
+Until the first version exists on npm, the Release workflow only manages the version pull request.
 
 ## License
 

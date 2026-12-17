@@ -9,33 +9,41 @@ concurrency: release-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing (OIDC) and provenance
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      # Until the NPM_TOKEN secret is added, nothing is versioned or published.
-      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+      # No registry-url and no token: npm then authenticates with the workflow's OIDC identity.
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: yarn
-          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11 # trusted publishing needs npm 11.5.1+
       - run: yarn install --frozen-lockfile
-      # With pending changesets this opens or updates a "Version packages" PR.
-      # Merging that PR runs this job again, and then it publishes to npm.
-      - uses: changesets/action@v1
-        if: env.HAS_NPM_TOKEN == 'true'
+      # With pending changesets this opens or updates a "Version packages" pull request.
+      - id: changesets
+        uses: changesets/action@v1
         with:
           version: yarn changeset version
-          publish: yarn release
           title: 'chore(release): version packages'
           commit: 'chore(release): version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted publishing can only be set up on npm for a package that already exists, so the first
+      # version is published by hand. Until then this step is skipped.
+      - id: registry
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: |
+          if npm view @tiaui/ui version > /dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      # Publishes versions that are not on npm yet; versions already there are skipped.
+      - if: steps.registry.outputs.published == 'true'
+        run: yarn release
+        env:
           NPM_CONFIG_PROVENANCE: true
